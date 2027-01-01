@@ -10,7 +10,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compile
         run: |
-          dkp-pacman -Sy --noconfirm 3ds-dev
+          if [ ! -f "$DEVKITPRO/libctru/lib/libcitro2d.a" ]; then
+            for i in 1 2 3 4 5 6; do
+              dkp-pacman -Sy --noconfirm 3ds-dev && break
+              echo "devkitPro package server refused (attempt $i), retrying in 60s"
+              sleep 60
+            done
+          fi
           make clean
           make
       - uses: actions/upload-artifact@v4
