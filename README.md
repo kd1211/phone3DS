@@ -22,8 +22,9 @@ Note: a 3DS has no cellular modem, so "Call" only shows a simulated ringing scre
 2. Open the Actions tab, run "Build CIA", then download the `PhoneOS3DS` artifact: it contains `PhoneOS3DS.cia` and `PhoneOS3DS.3dsx`.
 
 ## Or build locally
-With Docker:
-    docker run --rm -v "$PWD":/src -w /src devkitpro/devkitarm bash build-cia.sh
+Compile with Docker (makes PhoneOS3DS.elf and .3dsx):
+    docker run --rm -v "$PWD":/src -w /src devkitpro/devkitarm bash -c "dkp-pacman -Sy --noconfirm 3ds-dev && make"
+then run `bash package-cia.sh` on a recent Ubuntu/Debian host to make the .cia.
 
 With devkitPro installed (3ds-dev package), plus `makerom` and `bannertool` on PATH:
     make        # PhoneOS3DS.3dsx (run from the Homebrew Launcher)
