@@ -22,6 +22,8 @@ jobs:
   package:
     needs: compile
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -35,5 +37,14 @@ jobs:
         with:
           name: PhoneOS3DS
           path: |
+            PhoneOS3DS.cia
+            PhoneOS3DS.3dsx
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: PhoneOS 3DS build ${{ github.run_number }}
+          files: |
             PhoneOS3DS.cia
             PhoneOS3DS.3dsx
