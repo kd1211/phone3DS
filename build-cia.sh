@@ -35,9 +35,9 @@ mkdir -p /tmp/tools && cd /tmp/tools
 curl -fsSL "$(fetch 3DSGuy/Project_CTR makerom- 'ubuntu.*x86_64')" -o makerom.zip
 unzip -oq makerom.zip
 install -m755 "$(find . -type f -name makerom | head -1)" /usr/local/bin/makerom
-curl -fsSL "$(fetch carstene1ns/3ds-bannertool '' 'linux\.tar\.gz$')" -o bannertool.tar.gz
-tar -xzf bannertool.tar.gz
-install -m755 "$(find . -type f -name bannertool | head -1)" /usr/local/bin/bannertool
+curl -fsSL "$(fetch diasurgical/bannertool '' 'bannertool\.zip')" -o bannertool.zip
+unzip -oq bannertool.zip
+install -m755 linux-x86_64/bannertool /usr/local/bin/bannertool
 cd - >/dev/null
 
 make clean
